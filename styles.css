@@ -1,0 +1,60 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#fff;
+  --accent:#2b7a78;
+  --muted:#556;
+  --line:#dfe7ee;
+  --max-width:1000px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#123;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+.wrap{max-width:var(--max-width);margin:0 auto;padding:24px}
+
+.site-header{
+  background:linear-gradient(90deg, #eaf7f6, #ffffff);
+  border-bottom:1px solid var(--line);
+  padding:28px 0;
+}
+.site-header h1{margin:0;font-size:1.6rem;color:var(--accent)}
+.tagline{margin:6px 0 14px;color:var(--muted)}
+.cta{
+  display:inline-block;padding:10px 14px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;
+}
+
+main{padding:24px 0}
+h2{color:var(--accent);margin-bottom:12px}
+section{background:var(--card);padding:18px;border-radius:10px;margin-bottom:18px;border:1px solid var(--line)}
+
+/* Timeline */
+.timeline{display:flex;flex-direction:column;gap:12px}
+.tl-item{display:flex;gap:16px;align-items:flex-start;padding:12px;border-radius:8px;border:1px solid transparent;transition:box-shadow .18s, transform .12s}
+.tl-item:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(15,30,40,0.06)}
+.tl-year{min-width:90px;background:#f1fbfa;border-radius:8px;padding:10px;font-weight:700;color:var(--accent);text-align:center;border:1px solid #e1f0ef}
+.tl-body h3{margin:0 0 6px;font-size:1.05rem}
+.tl-body p{margin:0;color:var(--muted)}
+
+/* milestones */
+.milestones{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.milestones li{background:linear-gradient(180deg,#fff,#fbfeff);padding:10px;border-radius:8px;border:1px solid var(--line)}
+
+/* footer */
+.site-footer{padding:12px 0;color:var(--muted);text-align:center;font-size:0.95rem}
+
+/* active timeline highlight */
+.tl-item.active{outline:3px solid rgba(43,122,120,0.12);background:linear-gradient(90deg,#fbfffe,#ffffff)}
+
+/* responsive */
+@media (max-width:700px){
+  .tl-item{flex-direction:column;align-items:stretch}
+  .tl-year{width:100%;text-align:left}
+}
