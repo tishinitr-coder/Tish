@@ -1,0 +1,34 @@
+/* styles.css — simple responsive styles, blue/green theme */
+:root{
+  --accent:#2b8a7a; /* green-teal */
+  --muted:#6b7c85;
+  --bg:#fbfdff;
+  --max-width:1000px;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.5;margin:0;background:var(--bg);color:#0f1720}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+.site-header{background:linear-gradient(90deg,var(--accent),#3b82f6);color:#fff;padding:1.25rem 0}
+.site-header h1{margin:0;font-size:1.4rem}
+.tagline{opacity:0.95;margin-top:.25rem;font-size:0.95rem}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;padding:1rem 0}
+.toc{background:#fff;border:1px solid #e6eef0;padding:.75rem;border-radius:8px;height:fit-content}
+.toc ul{list-style:none;padding-left:0;margin:0}
+.toc a{text-decoration:none;color:var(--accent)}
+.content{background:#fff;padding:1rem;border-radius:8px;border:1px solid #e6eef0}
+.content h2{color:var(--accent);margin-top:0}
+.comparison{width:100%;border-collapse:collapse;margin:0.5rem 0}
+.comparison th,.comparison td{border:1px solid #e6eef0;padding:.5rem;text-align:left}
+.qa .answer{display:none;padding:.5rem;margin-top:.25rem;background:#f5f7f8;border-left:4px solid var(--accent)}
+.answer-toggle{background:transparent;border:1px solid #dbe7e8;padding:.4rem .6rem;border-radius:6px;cursor:pointer;color:var(--accent)}
+.site-footer{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
+.nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.2);color:inherit;padding:.4rem .6rem;border-radius:6px}
+
+/* Responsive */
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;}
+  .toc{display:none;position:fixed;left:0;top:64px;bottom:0;z-index:40;width:76%;max-width:320px;padding:1rem;overflow:auto}
+  .nav-toggle{display:inline-block}
+}
+
+@media print{.toc,.nav-toggle{display:none}.content{border:none}}
